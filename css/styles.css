@@ -208,6 +208,151 @@ h2 {
 }
 
 /* =========================================
+   index.html
+   ========================================= */
+.personal-work-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.5em;
+	margin-block-start: 2em;
+	align-items: start;
+}
+
+.personal-work-column {
+	min-inline-size: 0;
+}
+
+.personal-work-column-title {
+	font-family: 'Lora', Georgia, serif;
+	font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+	font-weight: 500;
+	text-transform: none;
+	letter-spacing: normal;
+	color: #1a1a1a;
+	text-align: center;
+	margin-block: 0 1.25em;
+	padding-block-end: 0.5em;
+	border-block-end: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.personal-work-column .tiles {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 2em;
+	margin: 0;
+}
+
+.personal-work-column .tiles article {
+	inline-size: 100%;
+	width: 100%;
+	margin: 0;
+}
+
+.personal-work-column .tiles article > .image img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+}
+
+@media screen and (max-width: 768px) {
+	.personal-work-columns {
+		grid-template-columns: 1fr;
+		gap: 3em;
+	}
+}
+
+/* =========================================
+   illustration.html
+   ========================================= */
+.illustration-row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	grid-template-areas:
+		"left top    right"
+		"left bottom right";
+	gap: 1.5rem;
+	aspect-ratio: 16 / 9;
+	margin-block-start: 2em;
+}
+
+.illustration-item {
+	position: relative;
+	margin: 0;
+	min-inline-size: 0;
+	min-block-size: 0;
+	border-radius: 6px;
+	overflow: clip;
+	background-color: #f4f4f4;
+	border: 1px dashed rgba(0, 0, 0, 0.18);
+}
+
+.illustration-item:has(img) {
+	border: none;
+}
+
+.illustration-item--left   { grid-area: left; }
+.illustration-item--top    { grid-area: top; }
+.illustration-item--bottom { grid-area: bottom; }
+.illustration-item--right  { grid-area: right; }
+
+.illustration-link {
+	position: absolute;
+	inset: 0;
+	display: block;
+	border-bottom: none;
+	text-decoration: none;
+}
+
+.illustration-link:focus-visible {
+	outline: 2px solid #2da6b5;
+	outline-offset: -2px;
+}
+
+.illustration-item img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	transition: transform 0.35s ease;
+}
+
+.illustration-link:hover img,
+.illustration-link:focus-visible img {
+	transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.illustration-item img {
+		transition: none;
+	}
+
+	.illustration-link:hover img,
+	.illustration-link:focus-visible img {
+		transform: none;
+	}
+}
+
+@media screen and (max-width: 768px) {
+	.illustration-row {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto;
+		grid-template-areas:
+			"left"
+			"top"
+			"bottom"
+			"right";
+		aspect-ratio: auto;
+	}
+
+	.illustration-item {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+/* =========================================
    gallery.html
    ========================================= */
 /* Velo blanco semitransparente */
@@ -383,19 +528,17 @@ h2 {
 }
 
 .about-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 2rem;
     margin-bottom: 3rem;
-    flex-wrap: wrap;
 }
 
-.about-row-reverse {
-    flex-direction: row-reverse;
-}
-
-.about-image {
-    flex: 1 1 320px;
+.about-image,
+.about-copy,
+.about-heading {
+    min-inline-size: 0;
 }
 
 .about-image img {
@@ -405,10 +548,6 @@ h2 {
     border-radius: 0;
     box-shadow: none;
     mix-blend-mode: multiply; /* Hace transparente el blanco puro de la imagen */
-}
-
-.about-copy {
-    flex: 1 1 360px;
 }
 
 .about-copy h2 {
@@ -424,10 +563,66 @@ h2 {
     text-align: justify;
 }
 
+.about-heading {
+    text-align: center;
+}
+
+.about-heading h3 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.about-list,
+.exhibitions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #333333;
+}
+
+.about-list li,
+.exhibitions-list li {
+    padding-inline-start: 0;
+    margin-block-end: 0.75em;
+}
+
+.about-list li:last-child,
+.exhibitions-list li:last-child {
+    margin-block-end: 0;
+}
+
+.about-list li::before,
+.exhibitions-list li::before {
+    content: "\2606 ";
+    margin-inline-end: 0.35em;
+}
+
+.about-row-reverse .about-heading {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.about-row-reverse .about-copy {
+    grid-column: 1;
+    grid-row: 1;
+}
+
 @media (max-width: 900px) {
-    .about-row,
-    .about-row-reverse {
-        flex-direction: column;
+    .about-row {
+        grid-template-columns: 1fr;
+    }
+
+    .about-row-reverse .about-heading,
+    .about-row-reverse .about-copy {
+        grid-column: auto;
+        grid-row: auto;
     }
 
     .about-section {

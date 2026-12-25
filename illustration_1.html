@@ -1,0 +1,177 @@
+<!DOCTYPE HTML>
+<!--
+	Phantom by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	
+	Adapted for Inés Palomero's Portfolio
+-->
+<html>
+	<head>
+		<title>Illustration 1 - Inés Palomero</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="css/styles.css" />
+		<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" rel="stylesheet">
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+				<header id="header" class="main-header">
+					<div class="inner">
+
+						<!-- Logo -->
+						<a href="index.html" class="logo">
+							<img src="images/logo.png" alt="Inés Palomero" style="height: 10rem; width: auto;" />
+						</a>
+
+						<!-- Nav -->
+						<nav class="main-nav">
+							<ul>
+								<li><a href="index.html">Home</a></li>
+								<li><a href="gallery.html">Gallery</a></li>
+								<li><a href="commissions.html">Commissions</a></li>
+								<li><a href="about.html">About</a></li>
+								<li><a href="contact.html">Contact</a></li>
+							</ul>
+						</nav>
+
+					</div>
+				</header>
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+							<h2>☆ Illustration 1 ☆</h2>
+							<section id="gallery-grid" class="gallery-grid"></section>
+						</div>
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<section>
+								
+								<ul class="icons">
+									<li><a href="https://www.instagram.com/ineespm" target="_blank" rel="noopener noreferrer" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="https://www.linkedin.com/in/inespalomeromendez/" target="_blank" rel="noopener noreferrer" class="icon brands style2 fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+									<li><a href="mailto:ineespm2@gmail.com" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
+								</ul>
+							</section>
+							<ul class="copyright">
+								<li>© Inés Palomero. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<!-- Lightbox para ampliar imágenes -->
+			<div id="lightbox" class="lightbox">
+				<img id="lightbox-img" src="" alt="" />
+			</div>
+			<script>
+				// Añade o quita entradas según el número de imágenes illustrationX.jpg en images/illustration/illustration_1/
+				const illustrationTitles = [
+					"Illustration 1", "Illustration 2", "Illustration 3", "Illustration 4", "Illustration 5", "Illustration 6",
+					"Illustration 7", "Illustration 8", "Illustration 9", "Illustration 10", "Illustration 11", "Illustration 12"
+				];
+				const illustrationYear = [
+					"", "", "", "", "", "",
+					"", "", "", "", "", ""
+				];
+				const illustrationMaterial = [
+					"", "", "", "", "", "",
+					"", "", "", "", "", ""
+				];
+
+				const grid = document.getElementById("gallery-grid");
+				const lightbox = document.getElementById("lightbox");
+				const lightboxImg = document.getElementById("lightbox-img");
+
+				// Observador para animar cada cuadrado al entrar en pantalla
+				const observer = new IntersectionObserver((entries, obs) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("visible");
+							obs.unobserve(entry.target); // Solo se anima una vez
+						}
+					});
+				}, { threshold: 0.1 });
+
+				illustrationTitles.forEach((title, index) => {
+					const num = index + 1;
+					const imgSrc = `images/illustration/illustration_1/illustration${num}.jpg`;
+					const material = illustrationMaterial[index] || "";
+					const year = illustrationYear[index] ? `(${illustrationYear[index]})` : "";
+					const subtitle = `${material} ${year}`.trim();
+
+					const item = document.createElement("div");
+					item.className = "gallery-item";
+					// Pequeño retardo escalonado por columna (0s, 0.1s, 0.2s)
+					item.style.transitionDelay = `${(index % 3) * 0.1}s`;
+
+					const img = document.createElement("img");
+					img.src = imgSrc;
+					img.alt = title;
+					img.loading = "lazy";
+
+					const overlay = document.createElement("div");
+					overlay.className = "gallery-overlay";
+
+					const heading = document.createElement("h3");
+					heading.textContent = title;
+					overlay.appendChild(heading);
+
+					if (subtitle) {
+						const meta = document.createElement("p");
+						meta.textContent = subtitle;
+						overlay.appendChild(meta);
+					}
+
+					item.append(img, overlay);
+
+					// Efecto fade-in al terminar de cargar la imagen
+					if (img.complete) {
+						img.classList.add("loaded");
+					} else {
+						img.addEventListener("load", () => img.classList.add("loaded"));
+					}
+
+					// Abrir imagen en grande al hacer clic
+					item.addEventListener("click", () => {
+						lightboxImg.src = imgSrc;
+						lightboxImg.alt = title;
+						lightbox.classList.add("active");
+					});
+
+					grid.appendChild(item);
+					observer.observe(item);
+				});
+
+				// Cerrar al hacer clic fuera de la imagen (o en el fondo oscuro)
+				lightbox.addEventListener("click", (e) => {
+					if (e.target === lightbox) {
+						lightbox.classList.remove("active");
+					}
+				});
+
+				// Cerrar con la tecla Escape
+				document.addEventListener("keydown", (e) => {
+					if (e.key === "Escape") {
+						lightbox.classList.remove("active");
+					}
+				});
+			</script>
+	</body>
+</html>
