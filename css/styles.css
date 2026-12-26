@@ -235,34 +235,43 @@ h2 {
 	border-block-end: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.personal-work-column .tiles {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: 2em;
-	margin: 0;
-}
-
-.personal-work-column .tiles article {
-	inline-size: 100%;
+.personal-work-card {
+	display: block;
 	width: 100%;
-	margin: 0;
+	border-radius: 4px;
+	overflow: hidden;
+	border-bottom: none;
+	text-decoration: none;
 }
 
-.personal-work-column .tiles article > .image img {
+.personal-work-card img {
 	display: block;
 	inline-size: 100%;
+	width: 100%;
 	block-size: auto;
+	height: auto;
+	transition: transform 0.35s ease;
 }
 
-.personal-work-column .tiles article > .image::before,
-.personal-work-column .tiles article > .image::after {
-	content: none;
-	display: none;
+.personal-work-card:hover img,
+.personal-work-card:focus-visible img {
+	transform: scale(1.03);
 }
 
-.personal-work-column .tiles article > a:focus-visible {
+.personal-work-card:focus-visible {
 	outline: 2px solid #2da6b5;
-	outline-offset: -2px;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.personal-work-card img {
+		transition: none;
+	}
+
+	.personal-work-card:hover img,
+	.personal-work-card:focus-visible img {
+		transform: none;
+	}
 }
 
 @media screen and (max-width: 768px) {
