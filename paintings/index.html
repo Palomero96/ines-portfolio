@@ -8,13 +8,13 @@
 -->
 <html>
 	<head>
-		<title>Gallery - Inés Palomero</title>
+		<title>Paintings - Inés Palomero</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-        <link rel="stylesheet" href="css/styles.css" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../css/styles.css" />
 		<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" rel="stylesheet">
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload">
 		<!-- Wrapper -->
@@ -25,27 +25,28 @@
 					<div class="inner">
 
 						<!-- Logo -->
-						<a href="index.html" class="logo">
-							<img src="images/logo.png" alt="Inés Palomero" style="height: 10rem; width: auto;" />
+						<a href="../" class="logo">
+							<img src="../images/logo.png" alt="Inés Palomero" style="height: 10rem; width: auto;" />
 						</a>
 
 						<!-- Nav -->
 						<nav class="main-nav">
 							<ul>
-								<li><a href="index.html" >Home</a></li>
-								<li><a href="gallery.html" class="active">Gallery</a></li>
-								<li><a href="commissions.html">Commissions</a></li>
-								<li><a href="about.html">About</a></li>
-								<li><a href="contact.html">Contact</a></li>
+								<li><a href="../">Home</a></li>
+								<li><a href="../gallery/">Gallery</a></li>
+								<li><a href="../commissions/">Commissions</a></li>
+								<li><a href="../about/">About</a></li>
+								<li><a href="../contact/">Contact</a></li>
 							</ul>
 						</nav>
 
 					</div>
 				</header>
+
 				<!-- Main -->
 					<div id="main">
 						<div class="inner">
-							<h2>☆ Gallery ☆</h2>
+							<h2>☆ Paintings ☆</h2>
 							<section id="gallery-grid" class="gallery-grid"></section>
 						</div>
 					</div>
@@ -70,43 +71,38 @@
 			</div>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
 			<!-- Lightbox para ampliar imágenes -->
 			<div id="lightbox" class="lightbox">
 				<img id="lightbox-img" src="" alt="" />
 			</div>
 			<script>
-				const galleryTitles = [
-					"Titulo 1 PRuebas 2025.", "Artwork 2", "Artwork 3", "Artwork 4", "Artwork 5",
-					"Artwork 6", "Artwork 7", "Artwork 8", "Artwork 9", "Artwork 10",
-					"Artwork 11", "Artwork 12", "Artwork 13", "Artwork 14", "Artwork 15",
-					"Artwork 16", "Artwork 17", "Artwork 18", "Artwork 19", "Artwork 20",
-					"Artwork 21", "Artwork 22", "Artwork 23", "Artwork 24", "Artwork 25",
-					"Artwork 26", "Artwork 27", "Artwork 28", "Artwork 29", "Artwork 30"
+				// Añade o quita entradas según el número de imágenes paintings_X.jpg en images/paintings/
+				const paintingsTitles = [
+					"Painting 1", "Painting 2", "Painting 3", "Painting 4", "Painting 5", "Painting 6",
+					"Painting 7", "Painting 8", "Painting 9", "Painting 10", "Painting 11", "Painting 12",
+					"Painting 13", "Painting 14", "Painting 15", "Painting 16", "Painting 17", "Painting 18",
+					"Painting 19", "Painting 20", "Painting 21", "Painting 22", "Painting 23"
 				];
-				const galleryYear = [
-					"2025", "Artwork 2", "Artwork 3", "Artwork 4", "Artwork 5",
-					"Artwork 6", "Artwork 7", "Artwork 8", "Artwork 9", "Artwork 10",
-					"Artwork 11", "Artwork 12", "Artwork 13", "Artwork 14", "Artwork 15",
-					"Artwork 16", "Artwork 17", "Artwork 18", "Artwork 19", "Artwork 20",
-					"Artwork 21", "Artwork 22", "Artwork 23", "Artwork 24", "Artwork 25",
-					"Artwork 26", "Artwork 27", "Artwork 28", "Artwork 29", "Artwork 30"
-				]
-				const galleryMaterial = [
-					"PINTURILLAS", "Artwork 2", "Artwork 3", "Artwork 4", "Artwork 5",
-					"Artwork 6", "Artwork 7", "Artwork 8", "Artwork 9", "Artwork 10",
-					"Artwork 11", "Artwork 12", "Artwork 13", "Artwork 14", "Artwork 15",
-					"Artwork 16", "Artwork 17", "Artwork 18", "Artwork 19", "Artwork 20",
-					"Artwork 21", "Artwork 22", "Artwork 23", "Artwork 24", "Artwork 25",
-					"Artwork 26", "Artwork 27", "Artwork 28", "Artwork 29", "Artwork 30"
-				]
+				const paintingsYear = [
+					"", "", "", "", "", "",
+					"", "", "", "", "", "",
+					"", "", "", "", "", "",
+					"", "", "", "", ""
+				];
+				const paintingsMaterial = [
+					"", "", "", "", "", "",
+					"", "", "", "", "", "",
+					"", "", "", "", "", "",
+					"", "", "", "", ""
+				];
 
 				const grid = document.getElementById("gallery-grid");
-	const lightbox = document.getElementById("lightbox");
+				const lightbox = document.getElementById("lightbox");
 				const lightboxImg = document.getElementById("lightbox-img");
 
 				// Observador para animar cada cuadrado al entrar en pantalla
@@ -119,11 +115,11 @@
 					});
 				}, { threshold: 0.1 });
 
-				galleryTitles.forEach((title, index) => {
+				paintingsTitles.forEach((title, index) => {
 					const num = index + 1;
-					const imgSrc = `images/gallery/galeria${num}.jpg`;
-					const material = galleryMaterial[index] || "";
-					const year = galleryYear[index] ? `(${galleryYear[index]})` : "";
+					const imgSrc = `../images/paintings/paintings_${num}.jpg`;
+					const material = paintingsMaterial[index] || "";
+					const year = paintingsYear[index] ? `(${paintingsYear[index]})` : "";
 					const subtitle = `${material} ${year}`.trim();
 
 					const item = document.createElement("div");
@@ -131,16 +127,27 @@
 					// Pequeño retardo escalonado por columna (0s, 0.1s, 0.2s)
 					item.style.transitionDelay = `${(index % 3) * 0.1}s`;
 
-					item.innerHTML = `
-						<img src="${imgSrc}" alt="${title}" loading="lazy" />
-						<div class="gallery-overlay">
-							<h3>${title}</h3>
-							${subtitle ? `<p>${subtitle}</p>` : ""}
-						</div>
-					`;
+					const img = document.createElement("img");
+					img.src = imgSrc;
+					img.alt = title;
+					img.loading = "lazy";
+
+					const overlay = document.createElement("div");
+					overlay.className = "gallery-overlay";
+
+					const heading = document.createElement("h3");
+					heading.textContent = title;
+					overlay.appendChild(heading);
+
+					if (subtitle) {
+						const meta = document.createElement("p");
+						meta.textContent = subtitle;
+						overlay.appendChild(meta);
+					}
+
+					item.append(img, overlay);
 
 					// Efecto fade-in al terminar de cargar la imagen
-					const img = item.querySelector("img");
 					if (img.complete) {
 						img.classList.add("loaded");
 					} else {

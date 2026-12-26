@@ -8,13 +8,13 @@
 -->
 <html>
 	<head>
-		<title>Infantil tradicional - Inés Palomero</title>
+		<title>Los inventos de Pipo - Inés Palomero</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="css/styles.css" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../css/styles.css" />
 		<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" rel="stylesheet">
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload">
 		<!-- Wrapper -->
@@ -25,18 +25,18 @@
 					<div class="inner">
 
 						<!-- Logo -->
-						<a href="index.html" class="logo">
-							<img src="images/logo.png" alt="Inés Palomero" style="height: 10rem; width: auto;" />
+						<a href="../" class="logo">
+							<img src="../images/logo.png" alt="Inés Palomero" style="height: 10rem; width: auto;" />
 						</a>
 
 						<!-- Nav -->
 						<nav class="main-nav">
 							<ul>
-								<li><a href="index.html">Home</a></li>
-								<li><a href="gallery.html">Gallery</a></li>
-								<li><a href="commissions.html">Commissions</a></li>
-								<li><a href="about.html">About</a></li>
-								<li><a href="contact.html">Contact</a></li>
+								<li><a href="../">Home</a></li>
+								<li><a href="../gallery/">Gallery</a></li>
+								<li><a href="../commissions/">Commissions</a></li>
+								<li><a href="../about/">About</a></li>
+								<li><a href="../contact/">Contact</a></li>
 							</ul>
 						</nav>
 
@@ -46,7 +46,7 @@
 				<!-- Main -->
 					<div id="main">
 						<div class="inner">
-							<h2>☆ Infantil tradicional ☆</h2>
+							<h2>☆ Los inventos de Pipo ☆</h2>
 							<section id="gallery-grid" class="gallery-grid"></section>
 						</div>
 					</div>
@@ -71,20 +71,21 @@
 			</div>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
 			<!-- Lightbox para ampliar imágenes -->
 			<div id="lightbox" class="lightbox">
 				<img id="lightbox-img" src="" alt="" />
 			</div>
 			<script>
-				// Añade o quita entradas según el número de imágenes illustrationX.jpg en images/illustration/illustration_3/
+				// Añade o quita entradas según el número de imágenes illustrationX.jpg en images/illustration/illustration_2/
 				const illustrationTitles = [
 					"Illustration 1", "Illustration 2", "Illustration 3", "Illustration 4", "Illustration 5", "Illustration 6",
-					"Illustration 7", "Illustration 8", "Illustration 9", "Illustration 10", "Illustration 11"
+					"Illustration 7", "Illustration 8", "Illustration 9", "Illustration 10", "Illustration 11", "Illustration 12",
+					"Illustration 9", "Illustration 10", "Illustration 11", "Illustration 12"
 				];
 				const illustrationYear = [
 					"", "", "", "", "", "",
@@ -111,7 +112,7 @@
 
 				illustrationTitles.forEach((title, index) => {
 					const num = index + 1;
-					const imgSrc = `images/illustration/illustration_3/Peach${num}.jpg`;
+					const imgSrc = `../images/illustration/illustration_2/Pipo${num}.jpg`;
 					const material = illustrationMaterial[index] || "";
 					const year = illustrationYear[index] ? `(${illustrationYear[index]})` : "";
 					const subtitle = `${material} ${year}`.trim();

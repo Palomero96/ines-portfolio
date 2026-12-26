@@ -19,6 +19,29 @@
 			xxsmall:  [ null,      '360px'  ]
 		});
 
+	// Strip trailing index.html from the address bar on HTTP(S) servers,
+	// and keep local file:// directory links navigable.
+		if (window.location.protocol === 'file:') {
+			$('a[href]').each(function() {
+				var href = $(this).attr('href');
+				if (!href || /^(https?:|mailto:|tel:|#|javascript:)/i.test(href))
+					return;
+				if (/\/($|[?#])/.test(href)) {
+					$(this).attr('href', href.replace(/\/($|[?#])/, '/index.html$1'));
+				}
+			});
+		} else {
+			var cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
+
+			if (cleanPath !== window.location.pathname) {
+				window.history.replaceState(
+					null,
+					'',
+					cleanPath + window.location.search + window.location.hash
+				);
+			}
+		}
+
 	// Play initial animations on page load.
 		$window.on('load', function() {
 			window.setTimeout(function() {
