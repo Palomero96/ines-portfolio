@@ -81,18 +81,24 @@
 				<img id="lightbox-img" src="" alt="" />
 			</div>
 			<script>
-				// Añade o quita entradas según el número de imágenes paintingsX.jpg en images/paintings/
+				// Añade o quita entradas según el número de imágenes paintings_X.jpg en images/paintings/
 				const paintingsTitles = [
 					"Painting 1", "Painting 2", "Painting 3", "Painting 4", "Painting 5", "Painting 6",
-					"Painting 7", "Painting 8", "Painting 9", "Painting 10", "Painting 11", "Painting 12"
+					"Painting 7", "Painting 8", "Painting 9", "Painting 10", "Painting 11", "Painting 12",
+					"Painting 13", "Painting 14", "Painting 15", "Painting 16", "Painting 17", "Painting 18",
+					"Painting 19", "Painting 20", "Painting 21", "Painting 22", "Painting 23"
 				];
 				const paintingsYear = [
 					"", "", "", "", "", "",
-					"", "", "", "", "", ""
+					"", "", "", "", "", "",
+					"", "", "", "", "", "",
+					"", "", "", "", ""
 				];
 				const paintingsMaterial = [
 					"", "", "", "", "", "",
-					"", "", "", "", "", ""
+					"", "", "", "", "", "",
+					"", "", "", "", "", "",
+					"", "", "", "", ""
 				];
 
 				const grid = document.getElementById("gallery-grid");
@@ -111,7 +117,7 @@
 
 				paintingsTitles.forEach((title, index) => {
 					const num = index + 1;
-					const imgSrc = `images/paintings/paintings${num}.jpg`;
+					const imgSrc = `images/paintings/paintings_${num}.jpg`;
 					const material = paintingsMaterial[index] || "";
 					const year = paintingsYear[index] ? `(${paintingsYear[index]})` : "";
 					const subtitle = `${material} ${year}`.trim();
